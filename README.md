@@ -1,36 +1,141 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Book App
+
+A social media app for book lovers, built with Next.js, Tailwind CSS, and shadcn/ui.
+
+## Features
+
+- **Authentication** with Supabase (email/password + Google OAuth)
+- Search books using the Open Library API
+- View book details and ratings
+- Modern, responsive UI with Tailwind CSS
+- Type-safe data fetching with React Query
+- Protected routes and user profiles
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui
+- **Data Fetching**: TanStack Query (React Query)
+- **Authentication**: Supabase Auth
+- **TypeScript**: Full type safety
+- **API**: Open Library API (via Next.js API routes)
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   └── books/
+│   │       ├── search/
+│   │       │   └── route.ts          # Book search API endpoint
+│   │       └── [id]/
+│   │           └── route.ts          # Individual book details API endpoint
+│   ├── auth/
+│   │   └── callback/
+│   │       └── route.ts              # OAuth callback handler
+│   ├── signin/
+│   │   └── page.tsx                  # Sign-in page
+│   ├── layout.tsx                    # Root layout with React Query provider
+│   └── page.tsx                      # Main page with book search
+├── components/
+│   ├── auth/
+│   │   ├── auth-form.tsx             # Authentication form
+│   │   ├── protected-route.tsx       # Route protection wrapper
+│   │   └── user-profile.tsx          # User profile component
+│   ├── ui/                           # shadcn/ui components
+│   └── book-search.tsx               # Book search component
+├── hooks/
+│   ├── useAuth.ts                    # Authentication hooks
+│   └── useBooks.ts                   # React Query hooks for book data
+├── lib/
+│   ├── api.ts                        # API service functions
+│   ├── supabase.ts                   # Supabase client configuration
+│   └── supabase-server.ts            # Supabase server configuration
+├── middleware.ts                     # Authentication middleware
+├── providers/
+│   └── query-provider.tsx            # React Query provider
+└── types/
+    └── book.ts                       # TypeScript interfaces for book data
+```
+
+## API Endpoints
+
+### Search Books
+- **GET** `/api/books/search?q={query}&page={page}&limit={limit}`
+- Searches for books using the Open Library API
+- Parameters:
+  - `q` (required): Search query
+  - `page` (optional): Page number (default: 1)
+  - `limit` (optional): Results per page (default: 20)
+
+### Get Book Details
+- **GET** `/api/books/{id}`
+- Fetches detailed information about a specific book
+- Parameters:
+  - `id` (required): Open Library book ID
+
+## Available Hooks
+
+### Book Data
+- `useSearchBooks(params)`: Search for books
+- `useInfiniteSearchBooks(params)`: Infinite scroll search
+- `useBookDetails(id)`: Get book details
+- `usePopularBooks(limit)`: Get popular books
+
+### Authentication
+- `useUser()`: Get current user
+- `useSession()`: Get current session
+- `useSignIn()`: Sign in with email/password
+- `useSignUp()`: Create new account
+- `useSignOut()`: Sign out
+- `useSignInWithGoogle()`: Sign in with Google OAuth
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. Set up Supabase:
+   - Create a new project at [supabase.com](https://supabase.com)
+   - Go to Settings > API to get your project URL and anon key
+   - Copy `env.example` to `.env.local` and fill in your Supabase credentials
+   - Enable Google OAuth in Authentication > Providers (optional)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Data Fetching Setup
 
-## Learn More
+The app uses React Query for efficient data fetching with:
 
-To learn more about Next.js, take a look at the following resources:
+- **Caching**: Automatic caching with configurable stale times
+- **Background Updates**: Data refreshes in the background
+- **Error Handling**: Built-in error states and retry logic
+- **Loading States**: Automatic loading indicators
+- **DevTools**: React Query DevTools for debugging
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Open Library API
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app proxies requests to the Open Library API through Next.js API routes, providing:
 
-## Deploy on Vercel
+- Rate limiting protection
+- Error handling
+- Request/response transformation
+- CORS handling
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Next Steps
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Implement book reviews and ratings
+- Add social features (following, sharing)
+- Create reading lists
+- Add book recommendations
+- User profile customization
+- Book clubs and discussions
