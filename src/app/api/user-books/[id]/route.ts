@@ -4,9 +4,10 @@ import { UpdateBookListParams } from '@/types/book';
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await createServerSupabaseClient();
     
     // Get the current user
@@ -32,7 +33,7 @@ export async function PUT(
         notes: body.notes,
         rating: body.rating,
       })
-      .eq('id', params.id)
+      .eq('id', id)
       .eq('user_id', user.id) // Ensure user can only update their own entries
       .select()
       .single();
@@ -54,9 +55,10 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await createServerSupabaseClient();
     
     // Get the current user
@@ -70,7 +72,7 @@ export async function DELETE(
     const { error } = await supabase
       .from('user_book_lists')
       .delete()
-      .eq('id', params.id)
+      .eq('id', id)
       .eq('user_id', user.id); // Ensure user can only delete their own entries
 
     if (error) {

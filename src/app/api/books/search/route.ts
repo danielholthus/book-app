@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { SearchParams } from '@/types/book';
 
 const OPEN_LIBRARY_BASE_URL = 'https://openlibrary.org';
 

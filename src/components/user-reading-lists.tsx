@@ -6,9 +6,11 @@ import { useUserBookLists, useDeleteBookList } from '@/hooks/useUserBookLists';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Trash2, BookOpen, Clock, Eye, EyeOff, Settings } from 'lucide-react';
+import { Trash2, BookOpen, Clock, Eye, EyeOff } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { useUpdateReadingList } from '@/hooks/useReadingLists';
+import { UserBookList, ReadingList } from '@/types/book';
+import Image from 'next/image';
 
 export function UserReadingLists() {
   const [selectedListId, setSelectedListId] = useState<string>('');
@@ -69,14 +71,16 @@ export function UserReadingLists() {
     return new Date(dateString).toLocaleDateString();
   };
 
-  const renderBookCard = (book: any) => (
+  const renderBookCard = (book: UserBookList) => (
     <div key={book.id} className="relative overflow-hidden group rounded-xl">
       {book.book_cover_id ? (
         <div className="relative w-full h-92">
-          <img
-            src={getCoverImageUrl(book.book_cover_id) ?? undefined}
+          <Image
+            src={getCoverImageUrl(book.book_cover_id) ?? ''}
             alt={book.book_title}
             className="w-full h-full object-cover"
+            width={300}
+            height={400}
           />
           {/* Gradient overlay for better text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
@@ -169,7 +173,7 @@ export function UserReadingLists() {
     </div>
   );
 
-  const renderListCard = (list: any) => (
+  const renderListCard = (list: ReadingList) => (
     <Card 
       key={list.id} 
       className={`cursor-pointer transition-all hover:shadow-md ${
@@ -239,7 +243,7 @@ export function UserReadingLists() {
                 </div>
               ) : (
                 <p className="text-center text-muted-foreground">
-                  You haven't created any reading lists yet.
+                  You haven&apos;t created any reading lists yet.
                 </p>
               )}
             </CardContent>

@@ -3,8 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useUser, useSignOut } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Card, CardContent } from '@/components/ui/card';
 
 export function UserProfile() {
   const router = useRouter();
@@ -33,10 +32,6 @@ export function UserProfile() {
     } catch (error) {
       console.error('Sign out error:', error);
     }
-  };
-
-  const getInitials = (email: string) => {
-    return email.substring(0, 2).toUpperCase();
   };
 
   return (

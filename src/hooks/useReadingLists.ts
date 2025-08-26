@@ -2,6 +2,13 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { readingListApi, publicListApi } from '@/lib/api';
 import { CreateReadingListParams, UpdateReadingListParams } from '@/types/book';
 
+interface PublicListParams {
+  listType?: 'currently_reading' | 'want_to_read';
+  username?: string;
+  limit?: number;
+  offset?: number;
+}
+
 export const readingListKeys = {
   all: ['readingLists'] as const,
   lists: () => [...readingListKeys.all, 'list'] as const,
@@ -9,7 +16,7 @@ export const readingListKeys = {
   details: () => [...readingListKeys.all, 'detail'] as const,
   detail: (id: string) => [...readingListKeys.details(), id] as const,
   public: () => [...readingListKeys.all, 'public'] as const,
-  publicList: (params?: any) => [...readingListKeys.public(), params] as const,
+  publicList: (params?: PublicListParams) => [...readingListKeys.public(), params] as const,
 };
 
 export function useReadingLists(listType?: 'currently_reading' | 'want_to_read') {
@@ -67,12 +74,7 @@ export function useDeleteReadingList() {
   });
 }
 
-export function usePublicLists(params?: {
-  listType?: 'currently_reading' | 'want_to_read';
-  username?: string;
-  limit?: number;
-  offset?: number;
-}) {
+export function usePublicLists(params?: PublicListParams) {
   return useQuery({
     queryKey: readingListKeys.publicList(params),
     queryFn: () => publicListApi.getPublicLists(params),
