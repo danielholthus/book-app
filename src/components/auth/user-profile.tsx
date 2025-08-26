@@ -40,32 +40,26 @@ export function UserProfile() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Profile</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex items-center space-x-4">
-          <Avatar>
+      <div className="flex gap-5">
+        <div className="flex items-center space-x-2">
+          {/* <Avatar>
             <AvatarImage src={user.user_metadata?.avatar_url} />
             <AvatarFallback>{getInitials(user.email || '')}</AvatarFallback>
-          </Avatar>
-          <div className="space-y-1">
+          </Avatar> */}
+          <div>
             <p className="text-sm font-medium leading-none">
               {user.user_metadata?.full_name || user.email}
             </p>
-            <p className="text-sm text-muted-foreground">{user.email}</p>
           </div>
         </div>
         <Button
           variant="outline"
           onClick={handleSignOut}
           disabled={signOutMutation.isPending}
-          className="w-full"
+          className="cursor-pointer"
         >
           {signOutMutation.isPending ? 'Signing out...' : 'Sign Out'}
         </Button>
-      </CardContent>
-    </Card>
+      </div>
   );
 }

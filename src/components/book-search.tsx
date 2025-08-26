@@ -5,6 +5,7 @@ import { useSearchBooks } from '@/hooks/useBooks';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AddBookToList } from '@/components/add-book-to-list';
 
 export function BookSearch() {
   const [query, setQuery] = useState('');
@@ -92,6 +93,7 @@ export function BookSearch() {
                       </p>
                     )}
                   </div>
+                  <AddBookToList book={book} />
                 </CardContent>
               </Card>
             ))}
